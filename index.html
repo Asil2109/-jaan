@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Valentines Day!</title>
+  <style>
+    :root { --heart-size: 18px; }
+    html, body { width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:#ffccd5; font-family: monospace; touch-action: manipulation; }
+
+    .heart { position:absolute; width:var(--heart-size); height:var(--heart-size); background:red; transform:rotate(45deg); animation: fall linear forwards; will-change: transform, top, opacity; z-index:1; }
+    .heart::before, .heart::after { content:""; position:absolute; width:var(--heart-size); height:var(--heart-size); background:red; border-radius:50%; }
+    .heart::before { top:calc(-1*var(--heart-size)/2); left:0; }
+    .heart::after { left:calc(-1*var(--heart-size)/2); top:0; }
+    @keyframes fall { 0%{top:-40px;opacity:1;transform:rotate(45deg) scale(1);} 60%{opacity:1;} 100%{top:100vh;opacity:0;transform:rotate(225deg) scale(1.3);} }
+
+    .letter-wrapper { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:10; }
+    .envelope { width:220px; height:140px; background:#ff6b81; border-radius:10px; position:relative; cursor:pointer; box-shadow:0 10px 25px rgba(0,0,0,0.25); overflow:hidden; }
+    .envelope.open { animation: envelope-pop 0.6s ease forwards; }
+    @keyframes envelope-pop { 0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(0);} }
+    .envelope::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:#ff4757; clip-path: polygon(0 0, 100% 0, 50% 60%); transform-origin:top; transition: transform 0.8s ease; }
+    .envelope.open::before { transform:rotateX(180deg); }
+    .tap-text { position:absolute; bottom:-40px; width:100%; text-align:center; color:#b4002d; font-weight:bold; }
+
+    .letter { position:fixed; inset:0; background:rgba(255,204,213,0.95); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; z-index:20; opacity:0; pointer-events:none; transition: opacity 0.6s ease; }
+    .letter.open { opacity:1; pointer-events:auto; }
+
+    .letter-content { background:white; padding:24px 18px; border-radius:16px; max-width:340px; max-height:75vh; overflow-y:auto; box-shadow:0 10px 30px rgba(0,0,0,0.25); color:#d60000; font-family: monospace; text-align:left; }
+    .gifts { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:20px; }
+    .gift { background:#ffe6eb; border-radius:12px; padding:10px; font-size:0.9rem; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s ease; }
+    .gift:hover { transform:scale(1.05); }
+    .gift-content { margin-top:12px; font-size:0.85rem; display:none; animation:popIn 0.5s ease; white-space:pre; text-align:center; }
+    .gift-content.open { display:block; }
+    @keyframes popIn { 0%{transform:scale(0.8);opacity:0;}100%{transform:scale(1);opacity:1;} }
+
+    .bouquet { color: purple; display:block; line-height:1rem; font-size:0.85rem; animation: float 2s ease-in-out infinite; }
+    
+    .chocolate { font-size:3rem; display:inline-block; animation:bounce 1.4s infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);} }
+    @keyframes bounce { 0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-8px) scale(1.05);} }
+
+    .letter-content h1{ margin:0 0 10px; font-size:1.8rem; }
+    .letter-content p{ font-size:1.2rem; line-height:1.4; }
+  </style>
+</head>
+<body>
+
+  <div class="letter-wrapper" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="tap-text">Tap to open 💌</div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="letter-content">
+      <h1 id="typeTitle"></h1>
+      <p id="typeText"></p>
+
+      <div class="gifts">
+        <div class="gift" data-gift="1">💐 Gift 1</div>
+        <div class="gift" data-gift="2">🍫 Gift 2</div>
+        <div class="gift" data-gift="3">💌 Gift 3</div>
+      </div>
+
+      <div id="gift1" class="gift-content">
+<pre class="bouquet">
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+⬜⬜⬜⬛⬛⬜⬜⬜⬜⬜⬛⬛⬜⬜⬜
+⬜⬜⬛🟪🟪⬛⬜⬜⬜⬛🟪🟪⬛⬜⬜
+⬜⬛🟪🟪🟪⬛⬜⬛🟪🟪🟪🟪🟪⬛⬜
+⬛🟪🟪🟪🟪🟪⬛🟪🟪⬜⬜🟪🟪🟪⬛
+⬛🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬜🟪⬛
+⬜⬛🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪🟪⬛⬜
+⬜⬜⬛🟪🟪🟪🟪🟪🟪🟪🟪🟪⬛⬜⬜
+⬜⬜⬜⬛🟪🟪🟪🟪🟪🟪🟪⬛⬜⬜⬜
+⬜⬜⬜⬜⬛🟪🟪🟪🟪🟪⬛⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬛🟪🟪🟪⬛⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬛🟪⬛⬜⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬜⬛⬜⬜⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+     
+</pre>
+PURPLEEE HEARTTTTTTTTTTTT 💜
+      </div>
+
+      <div id="gift2" class="gift-content">
+        <div class="chocolate">🍫</div>
+A sweet chocolte suprise 
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⢒⣉⢲⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣀⠴⠾⡅⠂⠁⠀⠱⢻⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣀⡔⠪⠐⠉⢳⡛⣆⠀⣀⠀⣀⠽⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣀⠔⡋⠴⣝⣆⠀⠀⠀⠁⢹⣷⡔⠊⠔⠳⢿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣷⡄⠀⠀⠈⠊⢣⡐⣢⢔⡫⢌⢳⡄⠀⠀⠀⢙⡧⠤⢀⣀⡀⠀⠀⠀⠀⠀⠀⠀
+⠘⣿⡄⠦⢄⡠⠜⠿⡄⠀⠀⠀⠀⠻⣌⡠⠐⣁⠀⠰⣄⣈⡈⠭⠂⠀⠀⠀⠀⠀
+⠀⠈⢿⣶⠁⠈⠉⠃⠹⣆⠒⢂⠄⠊⠙⠛⠲⠈⠲⣴⡞⢫⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢻⣧⡐⠄⠀⡀⡜⠪⢷⣦⣄⣤⣀⠀⢀⠜⠋⠀⠀⣿⣄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢹⣷⣔⡡⠴⠻⠶⠋⠏⠓⠛⠙⠧⠎⠀⠀⡠⠂⠀⣿⣦⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢧⣼⣿⣅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⢀⠔⠈⠈⢻⣧⠀⠀⠀⠀
+⠀⠀⠀⠀⠈⠉⢻⣿⣆⠀⠀⠀⠀⠀⠀⠀⣠⠎⡠⢊⠀⠀⠀⠀⠀⠘⢷⡀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠹⣿⣦⠀⠀⠀⠀⢀⢼⡣⢊⠔⠁⠀⠀⠀⠀⠀⠀⠀⢳⡀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣷⡀⠀⡐⡡⠋⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠱⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⡄⠀⠔⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠴⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣆⠀⠀⠀⠀⠀⠀⠀⢠⣤⡲⠖⠊⠁⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣧⠀⠀⠀⣠⣴⡿⠛⠉⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣧⣀⡶⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+      </div>
+
+      <div id="gift3" class="gift-content"><div id="lockBox">
+  🔐 When did we starttt dating??(DD/MM/YY) 💜<br><br>
+  <input id="secretInput" type="password" placeholder="DD/MM/YY"
+    style="padding:6px;border-radius:6px;border:1px solid #ccc;" />
+  <br><br>
+  <button id="unlockBtn"
+    style="padding:6px 12px;border-radius:8px;border:none;background:#ff6b81;color:white;cursor:pointer;">
+    Unlock
+  </button>
+  <p id="errorText" style="color:red;display:none;margin-top:8px;">Wrong Dateeeee </p>
+</div>
+
+<div id="secretMessage" style="display:none;">
+  <p id="fakeText"></p>
+  <p id="realText" style="font-weight:bold;color:#b4002d;"></p>
+</div>
+</div>
+    </div>
+  </div>
+
+<script>
+  const isMobile = window.innerWidth < 768;
+  const HEART_COUNT = isMobile ? 60 : 120;
+  const SPAWN_DELAY = isMobile ? 30 : 20;
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 1.5 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  function burstConfetti() {
+    for (let i=0;i<HEART_COUNT;i++) setTimeout(createHeart,i*SPAWN_DELAY);
+  }
+
+  const envelope = document.getElementById("envelope");
+  const envelopeWrap = document.getElementById("envelopeWrap");
+  const letter = document.getElementById("letter");
+
+  const titleText = "Happy Valentine’s Day! ❤️";
+  const bodyText = `WOOHOHOHOHOH ITS VALENTINES DAYYYYYY!!! 🎉🎉🎉
+  I just wanteddd to tell youu how special you are to mee.Youve made me grow as a person in so may ways
+  andd now as we celebratee valentines dayy.I've really enjoyed everyyyy single momennt with you and
+  I seriouslyy cant wait to makee moreee amazingg memoriess togetherr.Ifff youuu didntt knoww by nowww,the "project" ive been
+  workingg on is thiss.I wishhh i could have spenttt everyyy single day withh youuu.Againnnn 
+  Happyy valentiness dayyy `;
+
+  const titleEl = document.getElementById("typeTitle");
+  const bodyEl = document.getElementById("typeText");
+
+  function typeWriter(text,element,speed=60,callback){
+    let i=0;
+    element.textContent="";
+    const interval=setInterval(()=>{
+      element.textContent+=text.charAt(i);
+      i++;
+      if(i>=text.length){ clearInterval(interval); if(callback) callback(); }
+    },speed);
+  }
+
+  envelope.addEventListener("click",()=>{
+    envelope.classList.add("open");
+    setTimeout(()=>{
+      envelopeWrap.style.display="none";
+      letter.classList.add("open");
+      burstConfetti();
+      typeWriter(titleText,titleEl,70,()=>{
+        setTimeout(()=>{
+          typeWriter(bodyText,bodyEl,40);
+          document.querySelectorAll('.gift').forEach(gift=>{
+            gift.addEventListener('click',()=>{
+              const id=gift.dataset.gift;
+              document.querySelectorAll('.gift-content').forEach(c=>c.classList.remove('open'));
+              document.getElementById('gift'+id).classList.add('open');
+              burstConfetti();
+            });
+          });
+        },300);
+      });
+    },700);
+  });
+  
+const SECRET_WORD = "15/08/25"; 
+
+const unlockBtn = document.getElementById("unlockBtn");
+const input = document.getElementById("secretInput");
+const errorText = document.getElementById("errorText");
+const lockBox = document.getElementById("lockBox");
+const secretBox = document.getElementById("secretMessage");
+const fakeTextEl = document.getElementById("fakeText");
+const realTextEl = document.getElementById("realText");
+
+const fakeSentence = "I was going to say something....";
+const realSentence = "But the truth is , I love you more than words can describe bunuyyy";
+
+function typeAndDelete(text, el, speed, callback) {
+  let i = 0;
+  el.textContent = "";
+  const type = setInterval(() => {
+    el.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(type);
+      setTimeout(() => {
+        const del = setInterval(() => {
+          el.textContent = el.textContent.slice(0, -1);
+          if (!el.textContent.length) {
+            clearInterval(del);
+            callback();
+          }
+        }, speed);
+      }, 800);
+    }
+  }, speed);
+}
+
+unlockBtn.addEventListener("click", () => {
+  if (input.value.toLowerCase() === SECRET_WORD) {
+    errorText.style.display = "none";
+    lockBox.style.display = "none";
+    secretBox.style.display = "block";
+    burstConfetti();
+
+    fakeTextEl.textContent = "";
+    realTextEl.textContent = "";
+
+    typeAndDelete(fakeSentence, fakeTextEl, 50, () => {
+      typeWriter(realSentence, realTextEl, 40);
+      burstConfetti();
+    });
+  } else {
+    errorText.style.display = "block";
+  }
+});
+
+</script>
+
+</body>
+</html>
